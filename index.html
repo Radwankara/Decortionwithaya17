@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="siteTitleTag">Decortionwithaya | الفخامة والديكور</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <!-- Link to CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Nav -->
+    <nav>
+        <div class="nav-container">
+            <a onclick="showPage('home')" class="logo" id="siteLogoName">Decortionwithaya</a>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')">الرئيسية</a></li>
+                <li><a onclick="scrollToShop()">المتجر</a></li>
+                <li><a onclick="showPage('reviews-page')">الآراء</a></li>
+                <li><a onclick="showPage('about')">من نحن</a></li>
+            </ul>
+            <div class="nav-actions">
+                <i class="fa-solid fa-user-circle icon-btn" onclick="togglePanel('userPanel')" title="حسابي"></i>
+                <i class="fa-solid fa-crown icon-btn" onclick="checkAdmin()" title="لوحة الإدارة"></i>
+                <div class="icon-btn" onclick="togglePanel('cartPanel')">
+                    <i class="fa-solid fa-shopping-bag"></i>
+                    <span id="cartCount" style="position:absolute; top:-8px; right:-8px; background:var(--gold); color:white; border-radius:50%; padding:2px 6px; font-size:0.7rem;">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Bottom Nav (Mobile) -->
+    <div class="bottom-nav">
+        <div onclick="showPage('home')"><i class="fa-solid fa-house"></i><span>الرئيسية</span></div>
+        <div onclick="scrollToShop()"><i class="fa-solid fa-store"></i><span>المتجر</span></div>
+        <div onclick="showPage('reviews-page')"><i class="fa-solid fa-comment-dots"></i><span>الآراء</span></div>
+        <div onclick="togglePanel('userPanel')"><i class="fa-solid fa-user"></i><span>حسابي</span></div>
+    </div>
+
+    <!-- Page Content -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1 id="heroTitle">لمسات ملكية لمنزلك</h1>
+                <p id="heroSub">ديكورات وشموع مصنوعة بحب</p>
+                <button class="btn btn-gold" style="width:auto; padding: 10px 30px; margin-top: 20px;" onclick="scrollToShop()">تسوقي الآن</button>
+            </div>
+        </section>
+
+        <!-- Videos -->
+        <section>
+            <div class="section-title">
+                <h2>أحدث الفيديوهات</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="video-wrapper" id="videoContainer">
+                <!-- Videos dynamic load -->
+            </div>
+        </section>
+
+        <!-- Shop -->
+        <section id="shopSection">
+            <div class="section-title">
+                <h2>متجرنا المميز</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="product-grid" id="productGrid">
+                <!-- Products dynamic load -->
+            </div>
+        </section>
+
+        <!-- Social Bar -->
+        <div style="text-align:center; padding: 40px 0; background:white; margin-top:50px;">
+            <h3>تابعينا على منصات التواصل</h3>
+            <div style="display:flex; justify-content:center; gap:20px; margin-top:20px; font-size:1.5rem;">
+                <a id="footFB" href="#" target="_blank" style="color:var(--dark)"><i class="fa-brands fa-facebook"></i></a>
+                <a id="footIG" href="#" target="_blank" style="color:var(--dark)"><i class="fa-brands fa-instagram"></i></a>
+                <a id="footTK" href="#" target="_blank" style="color:var(--dark)"><i class="fa-brands fa-tiktok"></i></a>
+                <a id="footWA" href="https://wa.me/201090551701" target="_blank" style="color:var(--dark)"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews Page -->
+    <div id="reviews-page" class="page">
+        <div class="section-title"><h2>آراء العملاء</h2><div class="underline"></div></div>
+        <div style="max-width:600px; margin:0 auto; padding:20px;">
+            <div style="background:white; padding:25px; border-radius:15px; box-shadow: var(--shadow); margin-bottom:30px;">
+                <h4>أضيفي رأيكِ بالمنتجات</h4>
+                <input type="text" id="revName" placeholder="اسمك">
+                <textarea id="revText" rows="3" placeholder="كيف كانت تجربتك مع منتجاتنا؟"></textarea>
+                <button class="btn btn-gold" onclick="addReview()">نشر الرأي</button>
+            </div>
+            <div id="reviewsList"></div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <div style="max-width:800px; margin:40px auto; text-align:center; padding:20px;">
+            <h2 id="aboutTitle" style="font-size:2.5rem; color:var(--gold);"></h2>
+            <div id="aboutContent" style="background:white; padding:40px; border-radius:15px; margin-top:20px; line-height:2; box-shadow: var(--shadow);"></div>
+        </div>
+    </div>
+
+    <!-- Panels -->
+    <!-- User Login Panel -->
+    <div id="userPanel" class="side-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>تسجيل دخول</h3><i class="fa-solid fa-x" onclick="togglePanel('userPanel')" style="cursor:pointer"></i></div>
+        <hr style="margin:15px 0;">
+        <div id="loginForm">
+            <p style="margin-bottom:15px; color:#666;">سجلي دخولك لمتابعة طلباتكِ وحفظ مفضلاتك.</p>
+            <input type="text" id="userName" placeholder="الاسم الكامل">
+            <input type="email" id="userEmail" placeholder="البريد الإلكتروني">
+            <button class="btn btn-gold" onclick="userLogin()">دخول</button>
+        </div>
+        <div id="userProfile" style="display:none; text-align:center;">
+            <i class="fa-solid fa-circle-user" style="font-size:4rem; color:var(--gold); margin-bottom:15px;"></i>
+            <h4 id="welcomeUser"></h4>
+            <p style="margin:10px 0; color:#888;">أهلاً بكِ في عائلة Decortionwithaya</p>
+            <button class="btn" onclick="userLogout()">تسجيل خروج</button>
+        </div>
+    </div>
+
+    <!-- Cart Panel -->
+    <div id="cartPanel" class="side-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>سلة التسوق</h3><i class="fa-solid fa-x" onclick="togglePanel('cartPanel')" style="cursor:pointer"></i></div>
+        <hr style="margin:15px 0;">
+        <div id="cartItems"></div>
+        <div style="margin-top:20px; border-top:1px solid #eee; padding-top:15px;">
+            <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:1.2rem;"><span>الإجمالي:</span><span id="cartTotal">0 ج.م</span></div>
+            <button class="btn btn-gold" style="margin-top:15px; font-size:1.1rem;" onclick="orderViaWA()">تأكيد الطلب عبر واتساب <i class="fa-brands fa-whatsapp"></i></button>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="side-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>لوحة الإدارة</h3><i class="fa-solid fa-x" onclick="togglePanel('adminPanel')" style="cursor:pointer"></i></div>
+        
+        <!-- Site Info -->
+        <div style="margin-top:20px;">
+            <label>اسم الموقع</label>
+            <input type="text" id="admSiteName">
+            <button class="btn" onclick="updateSiteGeneral()">تحديث الاسم</button>
+        </div>
+
+        <!-- Manage Videos -->
+        <div style="margin-top:25px; border-top:2px solid var(--gold); padding-top:15px;">
+            <h4>إدارة الفيديوهات</h4>
+            <input type="text" id="admVideoTitle" placeholder="عنوان/وصف الفيديو">
+            <label class="file-input-label">
+                <i class="fa-solid fa-video"></i> اختاري فيديو جديد
+                <input type="file" id="admVideoFile" accept="video/*" onchange="handleFileUpload(this, 'video')">
+            </label>
+            <div id="videoStatus" style="font-size:0.7rem; color:green"></div>
+            <button class="btn" onclick="saveVideo()">إضافة الفيديو</button>
+            <div class="admin-item-list" id="admVideoList"></div>
+        </div>
+
+        <!-- Manage Products -->
+        <div style="margin-top:25px; border-top:2px solid var(--gold); padding-top:15px;">
+            <h4>إدارة المنتجات</h4>
+            <input type="text" id="admPName" placeholder="اسم المنتج">
+            <input type="number" id="admPPrice" placeholder="السعر">
+            <textarea id="admPDesc" placeholder="وصف المنتج (مثلاً: الخامة، الحجم، الألوان المتوفرة)" rows="2"></textarea>
+            <label class="file-input-label">
+                <i class="fa-solid fa-image"></i> صورة المنتج
+                <input type="file" id="admPFile" accept="image/*" onchange="handleFileUpload(this, 'product')">
+            </label>
+            <div id="productImgStatus" style="font-size:0.7rem; color:green"></div>
+            <button class="btn btn-gold" onclick="saveProduct()">إضافة المنتج</button>
+            <div class="admin-item-list" id="admProductList"></div>
+        </div>
+    </div>
+
+    <!-- Link to JS File -->
+    <script src="script.js"></script>
+</body>
+</html>
